@@ -99,14 +99,15 @@ func runBind(cmd *command) error {
 		}
 	}
 
-	var gobind string
+	var gobind = "gobind"
+	if envGobind := os.Getenv("GOBIND"); envGobind != "" {
+		gobind = envGobind
+	}
 	if !buildN {
-		gobind, err = exec.LookPath("gobind")
+		gobind, err = exec.LookPath(gobind)
 		if err != nil {
 			return errors.New("gobind was not found. Please run gomobile init before trying again")
 		}
-	} else {
-		gobind = "gobind"
 	}
 
 	if len(args) == 0 {
