@@ -367,6 +367,7 @@ func buildAndroidSO(outputDir string, arch string) error {
 	if modulesUsed {
 		// Copy the source directory for each architecture for concurrent building.
 		newSrcDir := filepath.Join(tmpdir, "src-android-"+arch)
+		os.RemoveAll(newSrcDir)
 		if !buildN {
 			if err := doCopyAll(newSrcDir, srcDir); err != nil {
 				return err
